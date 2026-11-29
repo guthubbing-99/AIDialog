@@ -54,7 +54,9 @@ class SimpleMCPClient:
         )
         response_message = response.choices[0].message.content.strip()
         if response_message.startswith("```"):
-            response_message = response_message.split("\n", 1)
+            response_message = re.sub(
+            r"^```(json)?|```$", "", response_message, flags=re.MULTILINE
+            ).strip()
         try:
             json_response = json.loads(response_message)
             if isinstance(json_response, dict):
