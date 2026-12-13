@@ -25,8 +25,10 @@ class PromptSandbox:
                     cwd=tempDict, # 工作目录限制在Docker下
                     env=self.build_env()
                 )
+                print(f"script_path:{script_path}, progress:{progress}")
                 stdout = progress.stdout[:self.max_size]
                 stderr = progress.stderr[:self.max_size]
+                print(f"stdout{stdout}, stderr:{stderr}")
                 return {
                     "success": progress.returncode == 0,
                     "stdout": stdout,

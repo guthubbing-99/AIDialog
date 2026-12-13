@@ -69,6 +69,7 @@ class InterpreterCode:
                 stream=False
             )
             aiassistant_message = response.choices[0].message
+            print(f"aiassistant_message{aiassistant_message}")
             if not aiassistant_message.tool_calls:
                 self.messages.append({"role": "assistant", "content": aiassistant_message.content})
                 return aiassistant_message.content
@@ -91,6 +92,7 @@ class InterpreterCode:
                 self.messages.append(tool_message)
                 if tool.function.name == "execute_python_code":
                     try:
+                        print(f"toolFunction{tool.function}")
                         args = json.loads(tool.function.arguments)
                         code = args.get("code", "")
                     except json.JSONDecodeError:
